@@ -70,4 +70,3 @@ function suma(){
 }
 
 suma()
-
