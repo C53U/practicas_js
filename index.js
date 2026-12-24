@@ -1,81 +1,41 @@
 
-// Objeto declardo de forma literal
-let empleado = {
-    // key: value
-    nombre: "Dany", 
-    edad: 28,
-    ocupacion: "Developer",
-    informacion: function(){
-        console.log('Hola me llamo: ' + this.nombre + 'tengo' + this.edad + ' y me dedico a:' + this.ocupacion)
-    }
+console.log("hola mundo")
 
+function pesos(){
+    let InputValores = document.getElementById("pesos").value 
+    let dolar = 20
+    let resultado = document.getElementById("resultado")
+
+    console.log(InputValores / dolar)
+
+    resultado.innerHTML = " Dolares: " + (InputValores / dolar)
 }
 
-empleado.informacion()
 
-
-// Objeto a través de clase - constructores
-
-class calculadora{
-    constructor(n1, n2){
-        this.n1 = n1;
-        this.n2 = n2;
-    }
-
-    // getters (get - obtener - lectura) y setters (set - editar - escritura)
-
-    get suma(){
-        return this.n1 + this.n2;
-    }
-    
-    get resta(){
-        return this.n1 - this.n2;
-    }
-
-    get multiplicacion(){
-        return this.n1 * this.n2
-    }
-
-    get division(){
-        return this.n1 / this.n2;
+function visible(){
+    let x = document.getElementById("Imagen")
+    console.log(x)
+    if(x.style.display === "none"){
+        x.style.display = "block"
+    } else {
+        x.style.display === "none"
     }
 }
 
-const operacion = new calculadora(5,15)
-console.log(operacion.suma)
-console.log(operacion.resta)
-console.log(operacion.multiplicacion)
-console.log(operacion.division)
 
-// Extender propiedades de una clase a otra : Jerarquía de clases 
+let y = Math.floor(Math.random() * 10 + 1);
+let adivinacion = 1;
 
-class Animal{
-    constructor(nombre){
-        this.nombre = nombre;
-    }
-
-    caminar() {
-        console.log(this.nombre + "sale corriendo")
-    }
-}
-
-const animalito = new Animal("Rex ")
-animalito.caminar()
-
-// Se extienden propiedades de la clase padre Animal a nuestra clase Perror
-class Perro extends Animal {
-    constructor(nombre, raza, edad){
-        super(nombre);
-        this.edad = edad;
-        this.raza = raza;
-    }
-
-    ladra(){
-        super.caminar()
-        console.log(` Mi nombre es ${this.nombre}, ${this.raza} con esta edad ${this.edad}, está ladrando`)
-        
+function adivinaM(){
+    let x = document.getElementById("adivina").value 
+    if(x == y){
+        console.log (`${x} y ${y}`)
+        document.getElementById("ReAdivinador").innerHTML = `Acertaste el número ${x}`
+    } else if ( x > y){
+        adivinacion++;
+        document.getElementById("ReAdivinador").innerHTML = ` Intenta con un número más pequeño que ${x}`
+    } else {
+        adivinacion++;
+        document.getElementById("ReAdivinador").innerHTML = ` Intenta con un número más grande que ${x}`
     }
 }
-
-const miPerro = new Perro("Rex", "Pastor Aleman", 22)
-miPerro.ladra()
