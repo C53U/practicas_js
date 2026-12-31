@@ -8,26 +8,17 @@
 </head>
 <body>
 
-   <h1>Conversor de monedas</h1>
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre">
 
-   <label for="pesos"> Convertir pesos a dolar</label>
-   <input type="text" id="pesos">
-   <input type="button" value="Enviar" onclick="pesos()">
-    
-   <p id="resultado"> Dolares: </p>
+    <label for="telefono">Telefono:</label>
+    <input type="number" id="telefono">
 
-<!-- Mostrar el perrito despues de un click a un boton -->
+    <input type="button" value="Guardar datos" onclick="guardarDatos()">
 
-<!-- <button onclick="visible()">Mostrar imagen</button>
-<p id="Imagen">
-     Lorem Ipsum
-</p> -->
+    <p id="datos"></p>
 
-<h3>Adivina el número</h3>
-<label for="adivina"> Adivina el número:</label>
-<input type="text" name="" id="adivina">
-<button id="BotonEnviar" onclick="adivinaM()">Enviar adivinacion</button>
-<p id="ReAdivinador">Resultado: </p>
+    <input type="button" value="Recuperar Datos" onclick="recuperarDatos()">
 
 
 <script src="./index.js"></script>
